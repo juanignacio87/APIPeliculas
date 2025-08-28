@@ -1,0 +1,28 @@
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace APIPeliculas.Models.Dtos
+{
+    public class PeliculaDto
+    {
+        [Key]
+        public int Id { get; set; }
+
+        public string Nombre { get; set; }
+
+        public string Descripcion { get; set; }
+
+        public int Duracion { get; set; }
+
+        public string RutaImagen { get; set; }
+
+        public enum TipoClasificacion { Siete, Trece, Dieciseis, Dieciocho }
+
+        public TipoClasificacion Clasificacion { get; set; }
+
+        public DateTime FechaCreacion { get; set; }
+
+        //Relacion con categoría
+        public int categoriaId { get; set; }
+    }
+}
